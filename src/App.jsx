@@ -1,11 +1,12 @@
-import { Admin, Resource, CustomRoutes, ListGuesser, EditGuesser, ShowGuesser } from 'react-admin';
-import { Route } from 'react-router-dom';
+import { Admin, Resource, ListGuesser, EditGuesser, ShowGuesser } from 'react-admin';
 import { authProvider } from './auth/authProvider';
 import { dataProvider } from './data/dataProvider';
 import { LoginPage } from './pages/LoginPage';
-import { Register } from './pages/Register';
 import { Dashboard } from './pages/Dashboard';
-import { DriverApplicationsList } from './pages/DriverApplications';
+import { SubscriptionPaymentList } from './pages/SubscriptionPayments';
+import { CooperativeList } from './pages/Cooperatives';
+import { UserCreate } from './pages/UserCreate';
+import { UserList, UserEdit } from './pages/Users';
 
 function App() {
     return (
@@ -16,55 +17,73 @@ function App() {
             dashboard={Dashboard}
             requireAuth
         >
-            <CustomRoutes noLayout>
-                <Route path="/register" element={<Register />} />
-            </CustomRoutes>
             <Resource
                 name="users"
-                list={ListGuesser}
-                edit={EditGuesser}
+                list={UserList}
+                create={UserCreate}
+                edit={UserEdit}
                 show={ShowGuesser}
                 options={{ label: 'Utilisateurs' }}
             />
             <Resource
-                name="shipments"
-                list={ListGuesser}
-                edit={EditGuesser}
+                name="cooperatives"
+                list={CooperativeList}
                 show={ShowGuesser}
-                options={{ label: 'Commandes / Colis' }}
+                options={{ label: 'Coopératives' }}
             />
             <Resource
-                name="missions"
-                list={ListGuesser}
-                edit={EditGuesser}
+                name="subscription-payments"
+                list={SubscriptionPaymentList}
                 show={ShowGuesser}
-                options={{ label: 'Missions' }}
+                options={{ label: 'Abonnements' }}
             />
             <Resource
-                name="vehicles"
+                name="agencies"
                 list={ListGuesser}
-                edit={EditGuesser}
                 show={ShowGuesser}
-                options={{ label: 'Véhicules' }}
+                options={{ label: 'Agences' }}
+            />
+            <Resource
+                name="cars"
+                list={ListGuesser}
+                show={ShowGuesser}
+                options={{ label: 'Voitures' }}
+            />
+            <Resource
+                name="trips"
+                list={ListGuesser}
+                show={ShowGuesser}
+                options={{ label: 'Voyages' }}
+            />
+            <Resource
+                name="reservations"
+                list={ListGuesser}
+                show={ShowGuesser}
+                options={{ label: 'Réservations' }}
+            />
+            <Resource
+                name="parcels"
+                list={ListGuesser}
+                show={ShowGuesser}
+                options={{ label: 'Colis' }}
+            />
+            <Resource
+                name="driver-profiles"
+                list={ListGuesser}
+                show={ShowGuesser}
+                options={{ label: 'Permis chauffeurs' }}
             />
             <Resource
                 name="drivers"
                 list={ListGuesser}
-                edit={EditGuesser}
                 show={ShowGuesser}
                 options={{ label: 'Chauffeurs' }}
             />
             <Resource
                 name="clients"
                 list={ListGuesser}
-                edit={EditGuesser}
                 show={ShowGuesser}
                 options={{ label: 'Clients' }}
-            />
-            <Resource
-                name="driver-applications"
-                list={DriverApplicationsList}
-                options={{ label: 'Candidatures chauffeurs' }}
             />
         </Admin>
     );

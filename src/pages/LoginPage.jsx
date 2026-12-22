@@ -1,5 +1,4 @@
 import { Login, LoginForm, TextInput, PasswordInput, required } from 'react-admin';
-import { Link } from 'react-router-dom';
 
 export const LoginPage = () => (
     <Login>
@@ -18,10 +17,9 @@ export const LoginPage = () => (
                 validate={required()}
             />
         </LoginForm>
-        <div style={{ textAlign: 'center', marginTop: 8, marginBottom: 16 }}>
-            <Link to="/register" style={{ color: '#1976d2' }}>
-                Créer un compte
-            </Link>
+        <div style={{ textAlign: 'center', marginTop: 8, marginBottom: 16, fontSize: 14 }}>
+            Espace réservé à l'administrateur. Les autres comptes créés ici se connectent sur
+            l'application TransGo.
         </div>
     </Login>
 );

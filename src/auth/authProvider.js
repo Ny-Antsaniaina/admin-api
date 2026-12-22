@@ -16,6 +16,10 @@ export const authProvider = {
         if (!res.ok) {
             throw new Error(data?.message || 'Erreur de connexion');
         }
+        // Cet espace est réservé au créateur du projet (admin).
+        if (data?.user?.role !== 'admin') {
+            throw new Error("Accès refusé : cet espace est réservé à l'administrateur");
+        }
         localStorage.setItem('token', data.token);
         localStorage.setItem('user', JSON.stringify(data.user));
         return { redirectTo: '/' };
@@ -37,11 +41,18 @@ export const authProvider = {
             throw new Error('Session expirée');
         }
         const user = await res.json();
+        if (user?.role !== 'admin') {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            throw new Error("Accès refusé : cet espace est réservé à l'administrateur");
+        }
         localStorage.setItem('user', JSON.stringify(user));
     },
     checkError: async (error) => {
+        // Seul un 401 ferme la session. Un 403 veut dire « action interdite »,
+        // pas « session finie » : on garde l'admin connecté.
         const status = error?.status || error?.response?.status;
-        if (status === 401 || status === 403) {
+        if (status === 401) {
             localStorage.removeItem('token');
             localStorage.removeItem('user');
             throw new Error('Session expirée');
